@@ -20,6 +20,10 @@ client.db = pool;
 client.once("ready", async () => {
   console.log(`💜 Logged in as ${client.user.tag}`);
   client.user.setActivity(config.status, { type: ActivityType.Watching });
+  try {
+    const registered = await client.application.commands.set(commands.map(c => c.data.toJSON()), config.guildId || undefined);
+    console.log(`Registered ${registered.size} slash commands.`);
+  } catch (e) { console.error("Slash command registration failed.", e); }
   try { await initMusic(client); console.log("🎵 Music player initialized."); }
   catch (e) { console.error("Music initialization failed; non-music features remain available.", e); }
   dashboard(client).listen(config.dashboardPort, () => console.log(`🌐 Dashboard listening on :${config.dashboardPort}`));

@@ -29,9 +29,8 @@ A modular Discord.js v14 bot with PostgreSQL persistence and an OAuth2 dashboard
 1. Create a PostgreSQL database named `point42` (or change `DATABASE_URL`).
 2. Copy `.env.example` to `.env` and fill in your credentials.
 3. Install packages: `npm install`
-4. Register slash commands: `npm run deploy`
-5. Start bot and dashboard: `npm start`
-6. Open `http://localhost:3000`.
+4. Start bot and dashboard: `npm start` (slash commands register on startup)
+5. Open `http://localhost:3000`.
 
 Invite the bot using OAuth2 scopes `bot` and `applications.commands`. Grant only the permissions it needs: View Channels, Send Messages, Embed Links, Read Message History, Manage Messages, Moderate Members, Kick Members, Ban Members, Manage Channels, Connect, Speak.
 

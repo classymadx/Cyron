@@ -17,7 +17,7 @@ module.exports = [
       .addUserOption(o => o.setName("user").setDescription("Member").setRequired(true)),
     async execute(i) {
       const u = i.options.getUser("user"), rows = await getWarnings(i.guildId, u.id);
-      return i.reply({ content: rows.length ? rows.map(x => `#${x.id} • ${x.reason}`).join("\\n") : "✅ No warnings found.", ephemeral: true });
+      return i.reply({ content: rows.length ? rows.map(x => `#${x.id} • ${x.reason}`).join("\n") : "✅ No warnings found.", ephemeral: true });
     }
   },
   {
