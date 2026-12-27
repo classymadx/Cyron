@@ -7,10 +7,10 @@ const { getRank, leaderboard, levelFromXp, xpForNextLevel } = require("../servic
 const config = require("../config");
 
 const helpPages = {
-  community: { title: "👥 Community", body: "👋 `/welcome` — set welcome message\\n🚪 `/goodbye` — set leave message\\n📈 `/rank` — view XP rank\\n🏆 `/leaderboard` — server rankings\\n🎫 `/ticket-panel` — publish ticket panel\\n🔊 `/jointocreate` — configure temporary voice rooms" },
-  moderation: { title: "🛡️ Moderation", body: "⚠️ `/warn` — warn a member\\n📋 `/warnings` — view warnings\\n⏳ `/timeout` — timeout member\\n👢 `/kick` — kick member\\n🔨 `/ban` — ban member\\n🧹 `/purge` — delete recent messages\\n🐢 `/slowmode` — set slowmode\\n📝 `/staffnote` — private staff note" },
-  music: { title: "🎵 Music", body: "▶️ `/play` — play/search track\\n🔎 `/search` — search track\\n⏸️ `/pause` — pause\\n▶️ `/resume` — resume\\n⏭️ `/skip` — skip\\n⏹️ `/stop` — stop\\n📜 `/queue` — show queue\\n🔊 `/volume` — set volume" },
-  utility: { title: "🧰 Utility", body: "🏓 `/ping` — bot latency\\n🖼️ `/avatar` — avatar image\\n👤 `/userinfo` — member details\\n🏠 `/serverinfo` — server details\\n📊 `/poll` — create a poll" }
+  community: { title: "👥 Community", body: "👋 `/welcome` — set welcome message\n🚪 `/goodbye` — set leave message\n📈 `/rank` — view XP rank\n🏆 `/leaderboard` — server rankings\n🎫 `/ticket-panel` — publish ticket panel\n🔊 `/jointocreate` — configure temporary voice rooms" },
+  moderation: { title: "🛡️ Moderation", body: "⚠️ `/warn` — warn a member\n📋 `/warnings` — view warnings\n⏳ `/timeout` — timeout member\n👢 `/kick` — kick member\n🔨 `/ban` — ban member\n🧹 `/purge` — delete recent messages\n🐢 `/slowmode` — set slowmode\n📝 `/staffnote` — private staff note" },
+  music: { title: "🎵 Music", body: "▶️ `/play` — play/search track\n🔎 `/search` — search track\n⏸️ `/pause` — pause\n▶️ `/resume` — resume\n⏭️ `/skip` — skip\n⏹️ `/stop` — stop\n📜 `/queue` — show queue\n🔊 `/volume` — set volume" },
+  utility: { title: "🧰 Utility", body: "🏓 `/ping` — bot latency\n🖼️ `/avatar` — avatar image\n👤 `/userinfo` — member details\n🏠 `/serverinfo` — server details\n📊 `/poll` — create a poll" }
 };
 
 function helpEmbed(key) {
@@ -65,7 +65,7 @@ module.exports = [
         return `${["🥇","🥈","🥉"][n] || `**${n+1}.**`} ${m?.user.username || `<@${r.user_id}>`} — **${score}**`;
       }));
       return i.reply({ embeds: [new EmbedBuilder().setColor(0x8b5cf6).setTitle(`🏆 ${type.replace("_", " ")} leaderboard`)
-        .setDescription(lines.join("\\n") || "No rankings yet.").setFooter({ text: "3POINT42 Community" })] });
+        .setDescription(lines.join("\n") || "No rankings yet.").setFooter({ text: "3POINT42 Community" })] });
     }
   },
   {
