@@ -2,6 +2,7 @@ const { Client, GatewayIntentBits, Partials, Collection, ActivityType } = requir
 const config = require("./config");
 const { pool, migrate } = require("./db/pool");
 const commands = require("./commands");
+const registerCommands = require("./register-commands");
 const { initMusic } = require("./services/music");
 const dashboard = require("./dashboard/app");
 
@@ -21,7 +22,7 @@ client.once("ready", async () => {
   console.log(`💜 Logged in as ${client.user.tag}`);
   client.user.setActivity(config.status, { type: ActivityType.Watching });
   try {
-    const registered = await client.application.commands.set(commands.map(c => c.data.toJSON()), config.guildId || undefined);
+    const registered = await registerCommands(client.application, commands.map(c => c.data.toJSON()), config.guildId);
     console.log(`Registered ${registered.size} slash commands.`);
   } catch (e) { console.error("Slash command registration failed.", e); }
   try { await initMusic(client); console.log("🎵 Music player initialized."); }
